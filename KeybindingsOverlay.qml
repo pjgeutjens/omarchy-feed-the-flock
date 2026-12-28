@@ -1,13 +1,14 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "FeedTheFlockPresentation.js" as Presentation
 
 Rectangle {
   id: root
 
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property color dimForeground: Qt.darker(foreground, 1.55)
   property string fontFamily: Style.font.family
   property string query: ""
@@ -59,7 +60,7 @@ Rectangle {
   readonly property real keyColumnWidth: Presentation.keyColumnWidth(
     width - Style.space(30), naturalKeyColumnWidth, Style.space(80))
 
-  color: Color.background
+  color: Commons.Color.background
 
   FontMetrics {
     id: bindingKeyMetrics
@@ -208,7 +209,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: helpRow.modelData.keys
             textFormat: Text.PlainText
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: root.fontFamily
             font.pixelSize: Style.font.bodySmall
             font.bold: true

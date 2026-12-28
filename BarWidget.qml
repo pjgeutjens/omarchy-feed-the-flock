@@ -2,13 +2,14 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as FeedTheFlockCore
 import "FeedTheFlockPresentation.js" as Presentation
 
 BarWidget {
   id: root
-  moduleName: "io.github.pjgeutjens.feed-the-flock"
+  moduleName: "pjgeutjens.feed-the-flock"
 
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
   readonly property string phase: Presentation.normalizePhase(FeedTheFlockCore.FeedTheFlockState.phase)
@@ -41,7 +42,7 @@ BarWidget {
   }
 
   IpcHandler {
-    target: "io.github.pjgeutjens.feed-the-flock"
+    target: "pjgeutjens.feed-the-flock"
     function open() { root.open() }
     function close() { root.close() }
     function toggle() { root.toggle() }
@@ -58,10 +59,10 @@ BarWidget {
       + (FeedTheFlockCore.FeedTheFlockState.feedEnabled ? " · Feed active" : "")
     active: root.phase !== "idle" || FeedTheFlockCore.FeedTheFlockState.feedEnabled
     activeColor: root.phase === "recording" || root.phase === "error"
-      ? (root.bar ? root.bar.urgent : Color.urgent)
+      ? (root.bar ? root.bar.urgent : Commons.Color.urgent)
       : (root.phase === "success" || FeedTheFlockCore.FeedTheFlockState.feedEnabled
-        ? Color.accent
-        : (root.bar ? root.bar.barForeground : Color.foreground))
+        ? Commons.Color.accent
+        : (root.bar ? root.bar.barForeground : Commons.Color.foreground))
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.MiddleButton) FeedTheFlockCore.FeedTheFlockState.refresh()
       else root.toggle()

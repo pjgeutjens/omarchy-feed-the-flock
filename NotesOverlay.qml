@@ -1,12 +1,13 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Rectangle {
   id: root
 
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property color dimForeground: Qt.darker(foreground, 1.55)
   property string fontFamily: Style.font.family
   property string sectionName: "Selected section"
@@ -18,7 +19,7 @@ Rectangle {
   signal moveRequested(string noteId, string direction)
   signal workspaceRequested()
 
-  color: Color.background
+  color: Commons.Color.background
   focus: visible
 
   function noteIndex(noteId) {
@@ -168,10 +169,10 @@ Rectangle {
         implicitHeight: Math.max(Style.space(42), noteText.implicitHeight + Style.space(16))
         radius: Style.cornerRadius
         color: modelData.id === root.selectedNoteId
-          ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.12)
+          ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.12)
           : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.05)
         border.width: modelData.id === root.selectedNoteId ? Style.normalBorderWidth : 0
-        border.color: Color.accent
+        border.color: Commons.Color.accent
 
         Text {
           id: noteNumber
@@ -182,7 +183,7 @@ Rectangle {
           anchors.topMargin: Style.space(9)
           text: String(noteRow.index + 1).padStart(2, "0")
           textFormat: Text.PlainText
-          color: noteRow.modelData.id === root.selectedNoteId ? Color.accent : root.dimForeground
+          color: noteRow.modelData.id === root.selectedNoteId ? Commons.Color.accent : root.dimForeground
           font.family: root.fontFamily
           font.pixelSize: Style.font.caption
           font.bold: true

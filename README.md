@@ -74,7 +74,7 @@ Keep custom viewer files outside the git-managed plugin directory so updates can
 
 ```sh
 mkdir -p ~/.config/feed-the-flock
-cp -a ~/.config/omarchy/plugins/io.github.pjgeutjens.feed-the-flock/workspace \
+cp -a ~/.config/omarchy/plugins/pjgeutjens.feed-the-flock/workspace \
   ~/.config/feed-the-flock/
 ```
 
@@ -104,8 +104,8 @@ Notes, delivery history, recordings, logs, and managed images stay under `~/.loc
 Before removing the plugin, stop its background processes and restore its managed keybindings:
 
 ```sh
-~/.config/omarchy/plugins/io.github.pjgeutjens.feed-the-flock/scripts/prepare-remove.sh
-omarchy plugin remove io.github.pjgeutjens.feed-the-flock
+~/.config/omarchy/plugins/pjgeutjens.feed-the-flock/scripts/prepare-remove.sh
+omarchy plugin remove pjgeutjens.feed-the-flock
 ```
 
 Removal keeps `~/.local/state/feed-the-flock` so an accidental uninstall does not erase notes. Delete that directory yourself if you also want to remove the stored data.
@@ -113,7 +113,15 @@ Removal keeps `~/.local/state/feed-the-flock` so an accidental uninstall does no
 Update with:
 
 ```sh
-omarchy plugin update io.github.pjgeutjens.feed-the-flock
+omarchy plugin update pjgeutjens.feed-the-flock
 ```
 
 Feed the Flock is licensed under the [MIT License](LICENSE).
+
+## Omarchy 4.5 / 4.6+ relisting
+
+This release uses `pjgeutjens.feed-the-flock` because the marketplace permanently retired `io.github.pjgeutjens.feed-the-flock` during its compatibility cleanup. Omarchy theme colors are qualified through `Commons.Color` for Qt 6.12.
+
+When replacing an existing installation, disable the old widget first with `omarchy plugin disable io.github.pjgeutjens.feed-the-flock`, then install this repository using the command above. Keep the existing data directories. Widget preferences stored in Omarchy's shell settings belong to the old ID and must be selected again for the new widget. The release does not rewrite those settings or enable a second copy automatically.
+
+Reinstall the managed recording keybinding from the new widget after switching IDs so its command points to the new plugin directory.

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as FeedTheFlockCore
 import "FeedTheFlockPresentation.js" as Presentation
@@ -8,7 +9,7 @@ import "FeedTheFlockPresentation.js" as Presentation
 Column {
   id: root
 
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   property var focusTarget: null
   readonly property bool popupOpen: targetPicker.popupOpen
@@ -69,7 +70,7 @@ Column {
       text: (FeedTheFlockCore.FeedTheFlockState.feedEnabled ? "■ ON" : "▶ OFF")
         + " · Q " + FeedTheFlockCore.FeedTheFlockState.pendingCount
       bordered: true
-      foreground: Color.accent
+      foreground: Commons.Color.accent
       active: FeedTheFlockCore.FeedTheFlockState.feedEnabled
       fontFamily: root.fontFamily
       fontSize: Style.font.caption

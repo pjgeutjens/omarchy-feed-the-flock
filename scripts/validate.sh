@@ -6,7 +6,7 @@ qml_test_runner=/usr/lib/qt6/bin/qmltestrunner
 [[ -x $qml_test_runner ]] || qml_test_runner=$(command -v qmltestrunner)
 
 omarchy plugin validate "$plugin_dir"
-grep -Fq '"id": "io.github.pjgeutjens.feed-the-flock"' "$plugin_dir/manifest.json"
+grep -Fq '"id": "pjgeutjens.feed-the-flock"' "$plugin_dir/manifest.json"
 grep -Fq 'module io.github.pjgeutjens.feedtheflock' "$plugin_dir/qmldir"
 if grep -RIEq \
   'io\.github\.pjgeutjens\.agentfeed|~/.local/state/agent-feed|AGENT_FEED_|agent-feed\.db|AgentFeed(State|Presentation|KeyCatcher)' \

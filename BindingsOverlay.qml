@@ -3,14 +3,15 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Rectangle {
   id: root
 
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property color dimForeground: Qt.darker(foreground, 1.55)
-  property color urgentForeground: Color.error
+  property color urgentForeground: Commons.Color.urgent
   property string fontFamily: Style.font.family
   property string recordBinding: ""
   property string feedBinding: ""
@@ -27,7 +28,7 @@ Rectangle {
   signal clearRequested(string mode)
   signal closeRequested()
 
-  color: Color.background
+  color: Commons.Color.background
   focus: visible
   Keys.priority: Keys.BeforeItem
   Keys.onPressed: function(event) {
@@ -207,7 +208,7 @@ Rectangle {
             width: contentColumn.width
             implicitHeight: bindingRow.implicitHeight + Style.space(20)
             color: Util.alpha(root.foreground, 0.04)
-            borderSpec: Border.flat(root.captureMode === modelData.mode ? Color.accent : root.dimForeground,
+            borderSpec: Border.flat(root.captureMode === modelData.mode ? Commons.Color.accent : root.dimForeground,
               Style.normalBorderWidth)
             radius: Style.cornerRadius
             Row {
@@ -235,7 +236,7 @@ Rectangle {
                   text: root.captureMode === modelData.mode ? "Press keybinding… · Esc cancels"
                     : (modelData.binding || "Not assigned") + (modelData.override ? " · OVERRIDE ACTIVE" : "")
                   textFormat: Text.PlainText
-                  color: root.captureMode === modelData.mode ? Color.accent : root.foreground
+                  color: root.captureMode === modelData.mode ? Commons.Color.accent : root.foreground
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.bodySmall
                   font.bold: true

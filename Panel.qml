@@ -2,13 +2,14 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as FeedTheFlockCore
 
 Panel {
   id: root
-  moduleName: "io.github.pjgeutjens.feed-the-flock"
-  ipcTarget: "io.github.pjgeutjens.feed-the-flock"
+  moduleName: "pjgeutjens.feed-the-flock"
+  ipcTarget: "pjgeutjens.feed-the-flock"
   manageIpc: false
 
   property var anchorItem: null
@@ -17,9 +18,9 @@ Panel {
   property bool notesOpen: false
   property bool bindingsOpen: false
   readonly property var barIdentity: hostWidget || root
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dimForeground: Qt.darker(contentForeground, 1.5)
-  readonly property color urgentForeground: bar ? bar.urgent : Color.error
+  readonly property color urgentForeground: bar ? bar.urgent : Commons.Color.urgent
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   function open() { root.controller.show() }
@@ -333,8 +334,8 @@ Panel {
             visible: FeedTheFlockCore.FeedTheFlockState.recording || FeedTheFlockCore.FeedTheFlockState.processing
             width: parent.width
             implicitHeight: captureStatus.implicitHeight + Style.space(18)
-            color: Util.alpha(FeedTheFlockCore.FeedTheFlockState.recording ? root.urgentForeground : Color.accent, 0.06)
-            borderSpec: Border.flat(FeedTheFlockCore.FeedTheFlockState.recording ? root.urgentForeground : Color.accent,
+            color: Util.alpha(FeedTheFlockCore.FeedTheFlockState.recording ? root.urgentForeground : Commons.Color.accent, 0.06)
+            borderSpec: Border.flat(FeedTheFlockCore.FeedTheFlockState.recording ? root.urgentForeground : Commons.Color.accent,
               Style.normalBorderWidth)
             radius: Style.cornerRadius
             opacity: visible ? 1 : 0
@@ -346,7 +347,7 @@ Panel {
                 ? "●  RECORDING TO " + root.captureDestination().toUpperCase()
                 : "◐  TRANSCRIBING TO " + root.captureDestination().toUpperCase()
               textFormat: Text.PlainText
-              color: FeedTheFlockCore.FeedTheFlockState.recording ? root.urgentForeground : Color.accent
+              color: FeedTheFlockCore.FeedTheFlockState.recording ? root.urgentForeground : Commons.Color.accent
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.bodySmall
             }
@@ -358,7 +359,7 @@ Panel {
             text: "↗  OPEN WORKSPACE  ·  ADD, EDIT & ORGANIZE NOTES"
             tooltipText: "Open the full HTML workspace (O)"
             bordered: true
-            foreground: Color.accent
+            foreground: Commons.Color.accent
             fontFamily: root.contentFontFamily
             fontSize: Style.font.bodySmall
             onClicked: FeedTheFlockCore.FeedTheFlockState.openBucket()

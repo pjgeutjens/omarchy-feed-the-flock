@@ -1,12 +1,14 @@
 {
   "schemaVersion": 1,
-  "id": "io.github.pjgeutjens.feed-the-flock",
+  "id": "pjgeutjens.feed-the-flock",
   "name": "Feed the Flock",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "author": "Pieter Geutjens",
   "license": "MIT",
   "description": "Capture, arrange, and feed notes to Herdr agent sessions.",
-  "kinds": ["bar-widget"],
+  "kinds": [
+    "bar-widget"
+  ],
   "entryPoints": {
     "barWidget": "BarWidget.qml"
   },
@@ -14,7 +16,12 @@
     "displayName": "Feed the Flock",
     "description": "Capture, organize, and deliver transient notes.",
     "category": "AI",
-    "aliases": ["voice", "notes", "agents", "inbox"],
+    "aliases": [
+      "voice",
+      "notes",
+      "agents",
+      "inbox"
+    ],
     "allowMultiple": false,
     "defaultSection": "right"
   }

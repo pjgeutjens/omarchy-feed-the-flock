@@ -1,14 +1,15 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as FeedTheFlockCore
 
 Column {
   id: root
 
-  property color foreground: Color.foreground
-  property color dimForeground: Color.foreground
+  property color foreground: Commons.Color.foreground
+  property color dimForeground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   property var focusTarget: null
   property bool creating: false
@@ -125,7 +126,7 @@ Column {
         text: modelData.name.toUpperCase() + "  " + modelData.messageCount + " MSG"
         bordered: true
         foreground: modelData.id === FeedTheFlockCore.FeedTheFlockState.activeBucketId
-          ? Color.accent : root.foreground
+          ? Commons.Color.accent : root.foreground
         fontFamily: root.fontFamily
         fontSize: Style.font.caption
         horizontalPadding: Style.space(8)

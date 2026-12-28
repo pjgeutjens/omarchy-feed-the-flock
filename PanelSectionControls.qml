@@ -1,15 +1,16 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "." as FeedTheFlockCore
 
 Column {
   id: root
 
-  property color foreground: Color.foreground
-  property color dimForeground: Color.foreground
-  property color urgentForeground: Color.error
+  property color foreground: Commons.Color.foreground
+  property color dimForeground: Commons.Color.foreground
+  property color urgentForeground: Commons.Color.urgent
   property string fontFamily: Style.font.family
   property var focusTarget: null
   property bool creating: false
@@ -112,7 +113,7 @@ Column {
         iconText: "󰐕" // nf-md-plus
         tooltipText: "Add active section to feed queue (G)"
         foreground: root.feedQueuePosition(FeedTheFlockCore.FeedTheFlockState.activeSectionId) >= 0
-          ? Color.accent : root.dimForeground
+          ? Commons.Color.accent : root.dimForeground
         fontFamily: "JetBrainsMono Nerd Font"
         enabled: FeedTheFlockCore.FeedTheFlockState.activeSectionId
           !== FeedTheFlockCore.FeedTheFlockState.feedSectionId
@@ -175,7 +176,7 @@ Column {
           + modelData.name.toUpperCase() + "  " + modelData.messageCount + " MSG"
         bordered: true
         foreground: modelData.id === FeedTheFlockCore.FeedTheFlockState.activeSectionId
-          ? Color.accent : root.foreground
+          ? Commons.Color.accent : root.foreground
         fontFamily: root.fontFamily
         fontSize: Style.font.caption
         horizontalPadding: Style.space(8)
@@ -218,7 +219,7 @@ Column {
           + FeedTheFlockCore.FeedTheFlockState.feedBucketName.toUpperCase()
           + " / " + FeedTheFlockCore.FeedTheFlockState.feedSectionName.toUpperCase()
         textFormat: Text.PlainText
-        color: FeedTheFlockCore.FeedTheFlockState.feedEnabled ? Color.accent : root.foreground
+        color: FeedTheFlockCore.FeedTheFlockState.feedEnabled ? Commons.Color.accent : root.foreground
         font.family: root.fontFamily
         font.pixelSize: Style.font.caption
         font.bold: true
