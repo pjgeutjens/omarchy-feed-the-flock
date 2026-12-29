@@ -115,8 +115,7 @@ grep -Fq 'id="viewer-search-input"' "$plugin_dir/workspace/index.html"
 grep -Fq "request('/api/notes/reset-all'" "$plugin_dir/workspace/js/app.js"
 grep -Fq 'WORKSPACE_BROWSER_DIR = STATE_DIR / "workspace-browser"' \
   "$plugin_dir/bin/feed_the_flock/common.py"
-grep -Fq '"--disable-extensions", "--no-first-run", "--no-default-browser-check"' \
-  "$plugin_dir/bin/feed_the_flock/workspace.py"
+# Browser launch flags are verified against actual argv in test-workspace.sh.
 grep -Fq "event.stopImmediatePropagation();" "$plugin_dir/workspace/js/viewer-navigation.js"
 grep -Fq "['j', 'k'].includes(key)" "$plugin_dir/workspace/js/viewer-navigation.js"
 grep -Fq "['h', 'l'].includes(key)" "$plugin_dir/workspace/js/viewer-navigation.js"
@@ -175,3 +174,5 @@ PYTHONPATH="$plugin_dir/bin" python3 "$plugin_dir/tests/test-feed-notifications.
   env -u QT_QPA_PLATFORMTHEME QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
     "$qml_test_runner" -input tests/tst_presentation.qml
 )
+
+python3 "$plugin_dir/tests/test-workspace-auth.py"

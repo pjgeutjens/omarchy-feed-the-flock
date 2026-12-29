@@ -125,3 +125,9 @@ This release uses `pjgeutjens.feed-the-flock` because the marketplace permanentl
 When replacing an existing installation, disable the old widget first with `omarchy plugin disable io.github.pjgeutjens.feed-the-flock`, then install this repository using the command above. Keep the existing data directories. Widget preferences stored in Omarchy's shell settings belong to the old ID and must be selected again for the new widget. The release does not rewrite those settings or enable a second copy automatically.
 
 Reinstall the managed recording keybinding from the new widget after switching IDs so its command points to the new plugin directory.
+
+## Workspace authentication and connection limits
+
+The loopback workspace requires an unpredictable per-server session credential for private reads, mutations, attachments, and event streams. Opening the workspace uses a user-owned private HTML bootstrap file (mode `0600` in the private state directory), then an HttpOnly, SameSite=Strict cookie in the isolated workspace browser profile. The credential is not placed in process arguments, URLs, referrers or logs. Other local users cannot authenticate just by connecting to the loopback port. Local CLI actions verify the listening socket is owned by this user before sending authentication.
+
+Open or reopen the workspace through the plugin or its CLI command to establish a session; a copied plain HTTP URL in another browser profile is not authenticated. Server restarts rotate the session. Each request has a 30-second absolute connection deadline and a five-second I/O inactivity timeout. Slow request bodies and stalled streams cannot occupy worker slots indefinitely; event streams reconnect automatically.

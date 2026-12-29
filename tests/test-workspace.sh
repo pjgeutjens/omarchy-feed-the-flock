@@ -25,6 +25,17 @@ EOF
 chmod +x "$tmp/herdr"
 cli="$root/bin/feed-the-flock"
 
+# Test credentials are synthetic; production bootstraps through a private file
+# and HttpOnly cookie without putting the session secret in argv.
+curl() {
+  if [[ -f $FEED_THE_FLOCK_STATE_DIR/workspace-token ]]; then
+    command curl -H "Authorization: Bearer $(cat "$FEED_THE_FLOCK_STATE_DIR/workspace-token")" "$@"
+  else
+    command curl "$@"
+  fi
+}
+
+
 # Workspace selection is runtime behavior even though development sync tooling is not.
 config_dir="$tmp/config"
 mkdir -p "$config_dir/workspace"
@@ -77,7 +88,8 @@ for _ in {1..30}; do
 done
 
 "$cli" bucket workspace inbox >/dev/null
-grep -Fxq 'http://127.0.0.1:47832/?bucket=inbox' "$FAKE_WEBAPP_LOG"
+grep -Fq 'workspace-login.html?bucket=inbox' "$FAKE_WEBAPP_LOG"
+[[ $(command curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:47832/api/buckets) == 403 ]]
 grep -Fxq -- "--user-data-dir=$FEED_THE_FLOCK_STATE_DIR/workspace-browser" "$FAKE_WEBAPP_LOG"
 grep -Fxq -- '--disable-extensions' "$FAKE_WEBAPP_LOG"
 grep -Fxq -- '--no-first-run' "$FAKE_WEBAPP_LOG"
@@ -88,7 +100,7 @@ grep -Fxq -- '--no-default-browser-check' "$FAKE_WEBAPP_LOG"
 baseline_fds=$(find "/proc/$server/fd" -maxdepth 1 -type l | wc -l)
 sse_clients=()
 for index in {1..4}; do
-  timeout 3 curl -sN http://127.0.0.1:47832/api/events >"$tmp/events-$index" 2>/dev/null &
+  timeout 3 curl -H "Authorization: Bearer $(cat "$FEED_THE_FLOCK_STATE_DIR/workspace-token")" -sN http://127.0.0.1:47832/api/events >"$tmp/events-$index" 2>/dev/null &
   sse_clients+=("$!")
 done
 sleep 0.5
@@ -225,7 +237,7 @@ curl -fsS -X POST -H 'Content-Type: application/json' \
 
 chromium --headless=new --disable-gpu --no-first-run --no-default-browser-check \
   --remote-debugging-port=0 --user-data-dir="$tmp/chromium" \
-  'http://127.0.0.1:47832/?bucket=inbox' >"$tmp/chromium.log" 2>&1 &
+  "file://$FEED_THE_FLOCK_STATE_DIR/workspace-login.html?bucket=inbox" >"$tmp/chromium.log" 2>&1 &
 browser=$!
 for _ in {1..60}; do
   [[ -s $tmp/chromium/DevToolsActivePort ]] && break

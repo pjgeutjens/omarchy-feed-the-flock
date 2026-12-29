@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "pjgeutjens.feed-the-flock",
   "name": "Feed the Flock",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "author": "Pieter Geutjens",
   "license": "MIT",
   "description": "Capture, arrange, and feed notes to Herdr agent sessions.",
