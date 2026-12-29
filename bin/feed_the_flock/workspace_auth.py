@@ -114,7 +114,12 @@ def listener_owned() -> bool:
     owners = []
     for name in ("tcp", "tcp6"):
         try:
-            lines = (Path("/proc/net") / name).read_text().splitlines()[1:]
+            # Fixed kernel-owned procfs tables, bounded before retention.
+            with (Path("/proc/net") / name).open("rb") as stream:
+                payload = stream.read(2 * 1024 * 1024 + 1)
+            if len(payload) > 2 * 1024 * 1024:
+                return False
+            lines = payload.decode("ascii").splitlines()[1:]
         except OSError:
             return False
         for line in lines:
